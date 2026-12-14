@@ -1,0 +1,16 @@
+name: Lean 4 Verify
+on: [push, pull_request]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://elan.lean-lang.org/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Build and leanchecker
+        run: |
+          lake exe cache get || true
+          lake build
+          lake env leanchecker JSP000608
